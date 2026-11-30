@@ -16,10 +16,6 @@ import { beginReceivingLogin, finishReceivingLogin } from '@/db/receivingSession
 interface UserState {
   permissions: any[]
   current: any
-  pwaState: {
-    updateExists: boolean
-    registration: any
-  }
   timeZones: any[],
   isEmbedded: boolean
   oms: any
@@ -30,10 +26,6 @@ export const useUserStore = defineStore("user", {
   state: (): UserState => ({
     permissions: [],
     current: {},
-    pwaState: {
-      updateExists: false,
-      registration: null
-    },
     timeZones: [],
     isEmbedded: false,
     oms: "",
@@ -52,9 +44,6 @@ export const useUserStore = defineStore("user", {
     },
     getAppVersion(state: UserState) {
       return state.appVersion
-    },
-    getPwaState(state: UserState) {
-      return state.pwaState
     },
     hasPermission: (state: UserState) => (permissionId: string): boolean => {
       const permissions = state.permissions;
@@ -88,14 +77,6 @@ export const useUserStore = defineStore("user", {
     },
     setPermissionsState(payload: any) {
       this.permissions = payload
-    },
-    setPwaState(payload: any) {
-      this.pwaState.registration = payload.registration
-      this.pwaState.updateExists = payload.updateExists
-    },
-    updatePwaState(payload: any) {
-      this.pwaState.registration = payload.registration;
-      this.pwaState.updateExists = payload.updateExists;
     },
     async fetchUserProfile() {
       try {
