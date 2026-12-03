@@ -29,6 +29,7 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { createDxpI18n, initialiseConfig, supportsIosKeyboardScroll } from '@common';
 import localeMessages from './locales';
 import { useUserStore } from './store/user';
+import { useShopifyConnection } from './composables/useShopifyConnection';
 
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);
@@ -47,6 +48,7 @@ const app = createApp(App)
   .use(router)
 
 initialiseConfig({
+  resolveShopifyShopConfig: useShopifyConnection().resolveShopConfig,
   postLogin: useUserStore().postLogin,
   postLogout: useUserStore().postLogout,
   preLogout: useUserStore().preLogout,

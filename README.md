@@ -95,3 +95,17 @@ Documentation is available in the documentation folder and can be viewed by open
 
 `Please do all changes and in your local systems branch and make a pull request to hacktoberfest branch not in master branch of remote repo`
 
+
+### Shopify POS connection
+
+For a new custom Shopify app, set the launch URL to
+`https://receiving.hotwax.io/shopify-login?client_id=<public Shopify client ID>`.
+Enable `embedded_app_direct_api_access = true` in `[access.admin]` with
+`direct_api_mode = "online"`. Provision the URL metafield `hotwax_config.oms_url`
+on Receiving's own `currentAppInstallation` using its app identity. Its value is
+the HTTPS origin of the store's OMS. Register that app's signing credentials in
+the same OMS so it can authenticate the POS associate.
+
+Receiving reads the metafield at sign-in. Changing the OMS or onboarding another
+shop requires no PWA rebuild. Existing installations using the original launch
+URL can migrate individually.
