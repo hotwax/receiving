@@ -29,7 +29,7 @@ import { IonApp, IonContent, IonHeader, IonIcon, IonItem, IonLabel, IonList, Ion
 import { ref, computed, onBeforeMount, onMounted, onUnmounted, watch } from 'vue';
 import router from '@/router'
 import { Settings } from 'luxon';
-import { translate, emitter, useNotificationStore, useAuth, useIosKeyboardScroll, useSessionChangeAlert } from "@common";
+import { translate, emitter, useNotificationStore, useAuth, useIosKeyboardScroll, useSessionChangeAlert, useAppUpdate } from "@common";
 import { configureReceiving, refreshReceiving } from '@/db/receivingClient';
 import { receivingLoginReady, syncReceivingSession } from '@/db/receivingSession';
 import { firebaseUtil } from '@/utils/firebaseUtil';
@@ -128,7 +128,11 @@ onBeforeMount(() => {
   emitter.on('dismissLoader', dismissLoader);
 });
 
+// Shows the framework's update toast; it never reloads on its own, so unsaved work is safe.
+const { startAppUpdateWatch } = useAppUpdate();
+
 onMounted(async () => {
+  startAppUpdateWatch();
   if (isAuthenticated.value && allNotificationPrefs.value?.length) {
     await firebaseUtil.initialiseFirebaseMessaging();
   }
