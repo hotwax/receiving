@@ -6,8 +6,26 @@
   "action": "",
   "version": null,
   "actor": "ymaheshwari1",
-  "status": "running",
+  "status": "completed",
   "createdAt": "2026-12-03T08:54:13.034Z",
   "steps": [],
-  "runUrl": "https://github.com/hotwax/receiving/actions/runs/47070734462"
+  "runUrl": "https://github.com/hotwax/receiving/actions/runs/47070734462",
+  "hosting": {
+    "available": true,
+    "target": {
+      "project": "hotwax-digital-commerce",
+      "site": "receiving-uat",
+      "environment": "uat",
+      "origin": "https://receiving-uat.web.app"
+    },
+    "versions": [],
+    "defaultVersion": "v4.2.3",
+    "configuredEnvironment": "AppEnvUAT",
+    "defaultSource": "Compiled build metadata",
+    "checkedAt": "2026-12-03T08:54:16.640Z",
+    "deployedAt": "2026-10-29T07:13:08.561Z",
+    "release": "sites/receiving-uat/channels/live/releases/1793257988561000",
+    "fileCount": 53
+  },
+  "finishedAt": "2026-12-03T08:54:18.105Z"
 }
