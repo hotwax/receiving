@@ -21,6 +21,12 @@
           <ion-label class="ion-padding">
             <h1>{{ translate("Purchase Order")}}: {{ order.externalOrderId }}</h1>
             <p>{{ translate("Item count") }}: {{ order.items.length }}</p>
+            <p data-testid="purchase-order-detail-page-ordered-quantity">{{ translate("Ordered") }}: {{ summary.ordered }}</p>
+            <p data-testid="purchase-order-detail-page-scanned-quantity">
+              {{ translate("Scanned") }}: {{ summary.scanned }}
+              <span v-if="summary.unsaved">({{ translate("{quantity} unsaved", { quantity: summary.unsaved }) }})</span>
+            </p>
+            <p data-testid="purchase-order-detail-page-unscanned-quantity">{{ translate("Unscanned") }}: {{ summary.unscanned }}</p>
           </ion-label>
 
           <div class="doc-meta">
@@ -175,6 +181,7 @@ import { useUserStore } from '@/store/user';
 import { useProductStore } from '@/store/productStore';
 import router from '@/router';
 import Actions from "@/authorization/actions";
+import { getPurchaseOrderSummary } from '@/utils/purchaseOrderSummary';
 
 const route = router.currentRoute.value
 const orderStore = useOrderStore();
@@ -187,6 +194,7 @@ const showCompletedItems = ref(false);
 const lastScannedId = ref('');
 
 const order = computed(() => orderStore.getCurrent);
+const summary = computed(() => getPurchaseOrderSummary(order.value.items, order.value.poHistory.items));
 const getProduct = computed(() => product.getProduct);
 const getPOItemAccepted = computed(() => orderStore.getPOItemAccepted);
 const isForceScanEnabled = computed(() => productStore.isProductStoreSettingEnabled('RECEIVE_FORCE_SCAN'));
